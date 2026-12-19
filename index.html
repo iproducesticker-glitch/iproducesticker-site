@@ -54,6 +54,7 @@ nav{display:flex;gap:4px;padding:5px;background:var(--cream);border-radius:999px
 nav a{text-decoration:none;padding:9px 18px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
 nav a:hover{background:#fff;color:var(--red)}
 nav a.on{background:var(--ink);color:#fff}
+nav .ns{display:none}
 .langs{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
 .langs button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:6px 12px;cursor:pointer;color:var(--ink)}
 .langs button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -63,7 +64,7 @@ nav a.on{background:var(--ink);color:#fff}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 .btn:focus-visible,.langs button:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:1020px){.actions .btn{display:none}}
-@media(max-width:760px){.bar{grid-template-columns:auto minmax(0,1fr);height:auto;padding-block:10px;row-gap:10px}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;overflow-x:auto;scrollbar-width:none;font-size:14px}nav::-webkit-scrollbar{display:none}nav a{padding:8px 12px;flex:none}html{scroll-padding-top:130px}}
+@media(max-width:760px){.bar{grid-template-columns:auto minmax(0,1fr);height:auto;padding-block:10px;row-gap:10px}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;overflow-x:auto;scrollbar-width:none;font-size:14px}nav::-webkit-scrollbar{display:none}nav a{padding:8px 9px;flex:none}nav{gap:0;font-size:13px}nav .nf{display:none}nav .ns{display:inline}html{scroll-padding-top:130px}}
 
 /* Hero */
 .hero{background:var(--paper);color:var(--ink)}
@@ -194,6 +195,7 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 .addr a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .addr svg{flex:none;width:20px;height:20px}
 .addr .go{font-weight:800;white-space:nowrap}
+@media(max-width:600px){.addr a{flex-wrap:wrap;justify-content:center;text-align:center;border-radius:20px;padding:14px 18px;row-gap:6px}.addr .go{flex-basis:100%}}
 
 footer{background:var(--ink);color:#fff;padding-block:56px 28px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:start}
@@ -215,9 +217,9 @@ footer p{color:#bdbdbd}
     <!-- 🖼 ໂລໂກ້ / LOGO: images/logo.png -->
     <a class="logo" href="#top"><img src="images/logo.png" alt="iProduce Sticker Studio" width="1000" height="273"></a>
     <nav>
-      <a href="#work"><span lang="lo">ສິ່ງທີ່ເຮົາເຮັດ</span><span lang="en">What we make</span></a>
-      <a href="#portfolio"><span lang="lo">ຜົນງານ</span><span lang="en">Our work</span></a>
-      <a href="#process"><span lang="lo">ຂັ້ນຕອນການສັ່ງ</span><span lang="en">How it works</span></a>
+      <a href="#work"><span lang="lo">ສິ່ງທີ່ເຮົາເຮັດ</span><span lang="en"><span class="nf">What we make</span><span class="ns">Products</span></span></a>
+      <a href="#portfolio"><span lang="lo">ຜົນງານ</span><span lang="en"><span class="nf">Our work</span><span class="ns">Work</span></span></a>
+      <a href="#process"><span lang="lo">ຂັ້ນຕອນການສັ່ງ</span><span lang="en"><span class="nf">How it works</span><span class="ns">How to order</span></span></a>
       <a href="#contact"><span lang="lo">ຕິດຕໍ່</span><span lang="en">Contact</span></a>
     </nav>
     <div class="actions">
