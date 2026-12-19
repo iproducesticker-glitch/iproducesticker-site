@@ -50,6 +50,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdro
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:72px}
 .actions{display:flex;align-items:center;gap:12px;justify-self:end}
 .logo img{height:54px;width:auto}
+.call{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.call:hover{background:#c41e15}.call:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.actions{gap:8px}.call{padding:7px 11px;font-size:13px}.logo img{height:44px}}
+@media(max-width:370px){.logo img{height:36px}.call svg{display:none}}
 nav{display:flex;gap:4px;padding:5px;background:var(--cream);border-radius:999px;font-weight:600;font-size:15px}
 nav a{text-decoration:none;padding:9px 18px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
 nav a:hover{background:#fff;color:var(--red)}
@@ -223,6 +227,7 @@ footer p{color:#bdbdbd}
       <a href="#contact"><span lang="lo">ຕິດຕໍ່</span><span lang="en">Contact</span></a>
     </nav>
     <div class="actions">
+    <a class="call" href="https://wa.me/call/8562077502693" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span lang="lo">ໂທເລີຍ</span><span lang="en">Call</span></a>
     <div class="langs" role="group" aria-label="Language">
       <button id="btn-lo" type="button" aria-pressed="true">ລາວ</button>
       <button id="btn-en" type="button" aria-pressed="false">EN</button>
