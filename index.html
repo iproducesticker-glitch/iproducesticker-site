@@ -58,7 +58,7 @@ nav a.on{background:var(--ink);color:#fff}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 .btn:focus-visible,.langs button:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:1020px){.actions .btn{display:none}}
-@media(max-width:760px){.bar{grid-template-columns:auto minmax(0,1fr)}nav{display:none}}
+@media(max-width:760px){.bar{grid-template-columns:auto minmax(0,1fr);height:auto;padding-block:10px;row-gap:10px}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;overflow-x:auto;scrollbar-width:none;font-size:14px}nav::-webkit-scrollbar{display:none}nav a{padding:8px 12px;flex:none}html{scroll-padding-top:130px}}
 
 /* Hero */
 .hero{background:var(--paper);color:var(--ink)}
