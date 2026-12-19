@@ -530,7 +530,8 @@ footer p{color:#bdbdbd}
   const P = [
     { id: 'sticker', n: o('ສະຕິກເກີ້ Sheet / Diecut', 'Sticker sheet / die-cut'), f: [
       { id: 'kind', t: 'radio', l: o('ແບບ', 'Type'), req: true, o: [o('Sheet', 'Sheet'), o('Diecut', 'Die-cut')] },
-      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', req: true },
+      { id: 'ssize', t: 'radio', l: o('ຂະໜາດແຜ່ນ', 'Sheet size'), when: ['kind', 0], o: [o('A4', 'A4'), o('A5', 'A5'), o('A6', 'A6')] },
+      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', when: ['kind', 1] },
       { id: 'mat', t: 'select', l: o('ເນື້ອວັດສະດຸ', 'Material'), req: true, o: [o('ກະດາດ', 'Paper'), o('PVC ຂາວເງົາ', 'Glossy white PVC'), o('PVC ຂາວດ້ານ', 'Matte white PVC'), o('PVC ໃສ', 'Clear PVC')] },
       { id: 'coat', t: 'radio', l: o('ເຄືອບ', 'Lamination'), req: true, o: [o('ດ້ານ', 'Matte'), o('ເງົາ', 'Glossy')] },
       qty ] },
@@ -551,7 +552,8 @@ footer p{color:#bdbdbd}
       { id: 'use', t: 'radio', l: o('ໃຊ້ງານ', 'Use'), req: true, o: [o('ພາຍໃນ', 'Indoor'), o('ພາຍນອກ', 'Outdoor')] },
       qty ] },
     { id: 'uvdtf', n: o('ສະຕິກເກີ້ UV DTF', 'UV DTF stickers'), f: [
-      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', req: true },
+      { id: 'ssize', t: 'radio', l: o('ຂະໜາດແຜ່ນ', 'Sheet size'), when: ['kind', 0], o: [o('A4', 'A4'), o('A5', 'A5'), o('A6', 'A6')] },
+      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', when: ['kind', 1] },
       { id: 'surf', t: 'radio', l: o('ຈະຕິດໃສ່ຫຍັງ', 'Surface'), req: true, o: [o('ແກ້ວ', 'Glass'), o('ໂລຫະ', 'Metal'), o('ພາດສະຕິກ', 'Plastic'), o('ອື່ນໆ', 'Other')] },
       qty ] },
     { id: 'shirt', n: o('ພິມເສື້ອ DTF', 'DTF shirt printing'), f: [
@@ -601,9 +603,12 @@ footer p{color:#bdbdbd}
     } else t.hidden = true;
   };
 
+  const sync = () => cur && cur.f.filter(f => f.when).forEach(f => { const c = form.querySelector(`input[name="f-${cur.id}-${f.when[0]}"]:checked`); fields.querySelector(`[data-when="${f.id}"]`).hidden = !(c && +c.value === f.when[1]); });
+  fields.addEventListener('change', sync);
   const pick = id => {
     cur = P.find(p => p.id === id);
-    fields.innerHTML = cur.f.map(f => fieldHtml(cur, f)).join('') + (id === 'label' ? '<p class="total" id="of-total" hidden></p>' : '');
+    fields.innerHTML = cur.f.map(f => f.when ? `<div data-when="${f.id}" hidden>${fieldHtml(cur, f)}</div>` : fieldHtml(cur, f)).join('') + (id === 'label' ? '<p class="total" id="of-total" hidden></p>' : '');
+    sync();
     $('of-spec').hidden = false;
     if (id === 'label') { $('f-label-lsize').addEventListener('change', showTotal); $('f-label-qty').addEventListener('input', showTotal); }
     err.textContent = '';
@@ -622,7 +627,7 @@ footer p{color:#bdbdbd}
   form.addEventListener('submit', e => {
     e.preventDefault();
     const name = $('of-name').value.trim(), phone = $('of-phone').value.trim();
-    const vals = cur ? cur.f.map(f => [f, val(f)]) : [];
+    const vals = cur ? cur.f.filter(f => !f.when || !fields.querySelector(`[data-when="${f.id}"]`).hidden).map(f => [f, val(f)]) : [];
     err.textContent = '';
     const lines = ['ສະບາຍດີ iProduce Sticker, ຂໍສັ່ງຜະລິດ', ''];
     if (cur) lines.push(`ສິນຄ້າ: ${cur.n.lo}`);
