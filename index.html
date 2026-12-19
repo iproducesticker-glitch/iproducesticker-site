@@ -134,10 +134,6 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 /* Order button + form */
 #order-fab{position:fixed;right:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 10px 30px rgba(225,37,27,.45)}
 #order-fab:hover{background:#c41d14}
-.obtn{display:none;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-.obtn svg{width:18px;height:18px;flex:none}
-.obtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@media(max-width:760px){#order-fab{display:none}.obtn{display:inline-flex}.logo img{height:42px}.actions{gap:8px}.langs button{padding:6px 10px}.badge{top:-14px;bottom:auto;left:auto;right:10px;transform:rotate(8deg)}}
 #order-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #order-fab svg{width:22px;height:22px;flex:none}
 #om{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
@@ -224,7 +220,6 @@ footer p{color:#bdbdbd}
       <a href="#contact"><span lang="lo">ຕິດຕໍ່</span><span lang="en">Contact</span></a>
     </nav>
     <div class="actions">
-    <button class="obtn" id="order-top" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span lang="lo">ສັ່ງ</span><span lang="en">Order</span></button>
     <div class="langs" role="group" aria-label="Language">
       <button id="btn-lo" type="button" aria-pressed="true">ລາວ</button>
       <button id="btn-en" type="button" aria-pressed="false">EN</button>
@@ -652,7 +647,6 @@ footer p{color:#bdbdbd}
   };
   const closeForm = () => { om.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); };
   $('order-fab').addEventListener('click', openForm);
-  $('order-top').addEventListener('click', openForm);
   $('of-close').addEventListener('click', closeForm);
   $('of-back').addEventListener('click', () => { form.hidden = false; $('of-done').hidden = true; });
   om.addEventListener('click', e => { if (e.target === om) closeForm(); });
