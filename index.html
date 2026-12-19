@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iProduce Sticker Studio</title>
-<meta name="claude:search" content="A bilingual Lao and English landing page for a custom sticker print studio in Vientiane. Visitors read about die-cut stickers, product labels and custom packaging, browse a gallery of past work, see a three-step ordering process, and contact the studio on WhatsApp. Red, black and white design with swappable placeholder images.">
+<meta name="claude:search" content="A bilingual Lao and English landing page for a custom sticker print studio in Vientiane. Visitors read about die-cut stickers, product labels and custom packaging, browse a gallery of past work, see a three-step ordering process, fill in an order form that changes by product and sends to WhatsApp, and contact the studio on WhatsApp. Red, black and white design with swappable placeholder images.">
 <meta name="description" content="iProduce Sticker Studio ຮັບພິມສະຕິກເກີ, ສະຫຼາກ ແລະ ກ່ອງແພັກເກັດຈິ່ງຕາມສັ່ງ ທີ່ວຽງຈັນ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Archivo:wght@500;800;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -126,6 +126,46 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 #lb img{max-width:min(100%,1400px);max-height:84vh;width:auto;height:auto;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #lb p{color:#fff;font-weight:600;margin:14px 0 0;text-align:center}
 #lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+
+/* Order button + form */
+#order-fab{position:fixed;right:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 10px 30px rgba(225,37,27,.45)}
+#order-fab:hover{background:#c41d14}
+#order-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#order-fab svg{width:22px;height:22px;flex:none}
+#om{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+#om.open{display:flex}
+.of{background:#fff;color:var(--ink);border-radius:24px;width:min(100%,640px);padding:28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.of h2{font-size:clamp(26px,4vw,34px);margin:0 0 6px;max-width:none}
+.of .sub{color:var(--muted);margin:0 0 22px}
+.of .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:24px;cursor:pointer;color:var(--ink)}
+.of fieldset{border:0;padding:0;margin:0 0 18px}
+.of legend{font-weight:800;margin-bottom:10px;padding:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.of{padding:22px 18px}}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld>label,.fld>.lbl{font-weight:600;font-size:15px}
+.fld .req{color:var(--red)}
+.of input[type=text],.of input[type=tel],.of input[type=number],.of input[type=date],.of select,.of textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1.5px solid #d9d4cb;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.of textarea{min-height:90px;resize:vertical}
+.of input:focus,.of select:focus,.of textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(225,37,27,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid #d9d4cb;border-radius:999px;cursor:pointer;font-weight:600;font-size:15px}
+.chips input{accent-color:var(--red);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--red);background:#fdecea}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prods label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:10px;border:1.5px solid #d9d4cb;border-radius:14px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3}
+.prods input{position:absolute;opacity:0;pointer-events:none}
+.prods label:has(input:checked){border-color:var(--red);background:var(--red);color:#fff}
+.prods label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.total{background:var(--cream);border-radius:12px;padding:10px 14px;font-weight:700}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:4px 0 10px}
+.of .send{width:100%;justify-content:center;font-size:17px;border:0;cursor:pointer;font-family:inherit}
+.done{text-align:center}
+.done .btn{margin:16px auto 0}
+.done pre{text-align:start;white-space:pre-wrap;background:var(--cream);border-radius:12px;padding:14px;font-family:inherit;font-size:14px;line-height:1.6;max-height:40vh;overflow:auto}
 
 #process{background:var(--cream)}
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
@@ -363,6 +403,49 @@ footer p{color:#bdbdbd}
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" type="button" aria-label="Close">×</button><div><img id="lb-img" alt=""><p id="lb-cap"></p></div></div>
 
+<button id="order-fab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span lang="lo">ສັ່ງຜະລິດ</span><span lang="en">Order now</span></button>
+
+<div id="om" role="dialog" aria-modal="true" aria-labelledby="of-title">
+  <div class="of">
+    <button class="x" type="button" id="of-close" aria-label="Close">×</button>
+    <form id="of-form" novalidate>
+      <h2 id="of-title"><span lang="lo">ສັ່ງຜະລິດ</span><span lang="en">Place an order</span></h2>
+      <p class="sub"><span lang="lo">ກອກລາຍລະອຽດ ແລ້ວກົດສົ່ງ. ຂໍ້ມູນຈະຖືກສົ່ງໄປ WhatsApp ຂອງຮ້ານ.</span><span lang="en">Fill in the details and press send. Your order goes to our WhatsApp.</span></p>
+
+      <fieldset>
+        <legend><span lang="lo">1. ເລືອກສິນຄ້າ</span><span lang="en">1. Choose a product</span> <span class="req">*</span></legend>
+        <div class="prods" id="of-prods"></div>
+      </fieldset>
+
+      <fieldset id="of-spec" hidden>
+        <legend><span lang="lo">2. ລາຍລະອຽດສິນຄ້າ</span><span lang="en">2. Product details</span></legend>
+        <div id="of-fields"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="lo">3. ຂໍ້ມູນຕິດຕໍ່</span><span lang="en">3. Your details</span></legend>
+        <div class="grid2">
+          <div class="fld"><label for="of-name"><span lang="lo">ຊື່</span><span lang="en">Name</span> <span class="req">*</span></label><input id="of-name" name="name" type="text" autocomplete="name"></div>
+          <div class="fld"><label for="of-phone"><span lang="lo">ເບີໂທ</span><span lang="en">Phone</span> <span class="req">*</span></label><input id="of-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="020 xxxx xxxx"></div>
+        </div>
+        <div class="fld"><label for="of-date"><span lang="lo">ຕ້ອງການວັນທີ</span><span lang="en">Date needed</span></label><input id="of-date" name="date" type="date"></div>
+        <div class="fld"><label for="of-notes"><span lang="lo">ໝາຍເຫດ</span><span lang="en">Notes</span></label><textarea id="of-notes" name="notes"></textarea></div>
+        <p class="hint"><span lang="lo">ໄຟລ໌ງານ ຫຼື ໂລໂກ້: ສົ່ງເຂົ້າແຊັດ WhatsApp ຫຼັງຈາກກົດສົ່ງ.</span><span lang="en">Artwork or logo files: send them in the WhatsApp chat after you press send.</span></p>
+      </fieldset>
+
+      <p class="err" id="of-err" role="alert"></p>
+      <button class="btn red send" type="submit"><span lang="lo">ສົ່ງຄຳສັ່ງທາງ WhatsApp</span><span lang="en">Send order on WhatsApp</span></button>
+    </form>
+    <div class="done" id="of-done" hidden>
+      <h2><span lang="lo">ກຽມສົ່ງແລ້ວ</span><span lang="en">Ready to send</span></h2>
+      <p class="sub"><span lang="lo">ຖ້າ WhatsApp ບໍ່ເປີດເອງ, ກົດປຸ່ມລຸ່ມນີ້.</span><span lang="en">If WhatsApp did not open, press the button below.</span></p>
+      <pre id="of-preview"></pre>
+      <a class="btn red" id="of-wa" href="#" target="_blank" rel="noopener"><span lang="lo">ເປີດ WhatsApp</span><span lang="en">Open WhatsApp</span></a>
+      <p><button class="btn ghost" type="button" id="of-back" style="margin-top:10px;background:none;font:inherit;font-weight:700;cursor:pointer"><span lang="lo">ແກ້ໄຂຄຳສັ່ງ</span><span lang="en">Edit order</span></button></p>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -431,6 +514,141 @@ footer p{color:#bdbdbd}
   }
   lb.addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+}
+
+{
+  const WA = '8562077502693';
+  const o = (lo, en) => ({ lo, en });
+  const qty = { id: 'qty', t: 'number', l: o('ຈຳນວນ', 'Quantity'), req: true };
+  const P = [
+    { id: 'sticker', n: o('ສະຕິກເກີ້ Sheet / Diecut', 'Sticker sheet / die-cut'), f: [
+      { id: 'kind', t: 'radio', l: o('ແບບ', 'Type'), req: true, o: [o('Sheet', 'Sheet'), o('Diecut', 'Die-cut')] },
+      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', req: true },
+      { id: 'mat', t: 'select', l: o('ເນື້ອວັດສະດຸ', 'Material'), req: true, o: [o('ກະດາດ', 'Paper'), o('PVC ຂາວເງົາ', 'Glossy white PVC'), o('PVC ຂາວດ້ານ', 'Matte white PVC'), o('PVC ໃສ', 'Clear PVC')] },
+      { id: 'coat', t: 'radio', l: o('ເຄືອບ', 'Lamination'), req: true, o: [o('ດ້ານ', 'Matte'), o('ເງົາ', 'Glossy')] },
+      qty ] },
+    { id: 'label', n: o('ສະຫຼາກສິນຄ້າ', 'Product labels'), f: [
+      { id: 'shape', t: 'radio', l: o('ຮູບຊົງ', 'Shape'), req: true, o: [o('ມົນ', 'Round'), o('ສີ່ຫຼ່ຽມ', 'Square'), o('ຕາມຮູບ', 'Custom shape')] },
+      { id: 'lsize', t: 'select', l: o('ຂະໜາດ', 'Size'), req: true, o: [
+        o('3cm x 3cm (117 ດວງ/ແຜ່ນ)', '3cm x 3cm (117 per sheet)'), o('4cm x 4cm (70 ດວງ/ແຜ່ນ)', '4cm x 4cm (70 per sheet)'),
+        o('5cm x 5cm (45 ດວງ/ແຜ່ນ)', '5cm x 5cm (45 per sheet)'), o('6cm x 6cm (28 ດວງ/ແຜ່ນ)', '6cm x 6cm (28 per sheet)'),
+        o('7cm x 7cm (21 ດວງ/ແຜ່ນ)', '7cm x 7cm (21 per sheet)'), o('ຂະໜາດອື່ນ (ລະບຸໃນໝາຍເຫດ)', 'Other size (add in notes)')] },
+      { id: 'wp', t: 'radio', l: o('ກັນນ້ຳບໍ?', 'Waterproof?'), req: true, o: [o('ກັນນ້ຳ', 'Yes'), o('ບໍ່ກັນນ້ຳ', 'No')] },
+      { id: 'qty', t: 'number', l: o('ຈຳນວນ (ແຜ່ນ)', 'Quantity (sheets)'), req: true } ] },
+    { id: 'box', n: o('ກ່ອງແພັກເກັດຈິ່ງ', 'Packaging boxes'), f: [
+      { id: 'dim', t: 'dims', l: o('ຂະໜາດກ່ອງ (ຊມ)', 'Box size (cm)'), req: true },
+      { id: 'paper', t: 'radio', l: o('ເນື້ອກະດາດ', 'Paper'), req: true, o: [o('Artcard 250', 'Artcard 250'), o('Artcard 310', 'Artcard 310')] },
+      qty ] },
+    { id: 'inkjet', n: o('ສະຕິກເກີ້ອິງເຈັດ', 'Inkjet stickers'), f: [
+      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ ຫຼື ແມັດ)', 'Size (cm or m)'), ph: '100 x 50 cm', req: true },
+      { id: 'use', t: 'radio', l: o('ໃຊ້ງານ', 'Use'), req: true, o: [o('ພາຍໃນ', 'Indoor'), o('ພາຍນອກ', 'Outdoor')] },
+      qty ] },
+    { id: 'uvdtf', n: o('ສະຕິກເກີ້ UV DTF', 'UV DTF stickers'), f: [
+      { id: 'size', t: 'text', l: o('ຂະໜາດ (ຊມ)', 'Size (cm)'), ph: '5 x 5', req: true },
+      { id: 'surf', t: 'radio', l: o('ຈະຕິດໃສ່ຫຍັງ', 'Surface'), req: true, o: [o('ແກ້ວ', 'Glass'), o('ໂລຫະ', 'Metal'), o('ພາດສະຕິກ', 'Plastic'), o('ອື່ນໆ', 'Other')] },
+      qty ] },
+    { id: 'shirt', n: o('ພິມເສື້ອ DTF', 'DTF shirt printing'), f: [
+      { id: 'psize', t: 'text', l: o('ຂະໜາດລາຍ (ຊມ)', 'Print size (cm)'), ph: 'A4 / 25 x 30', req: true },
+      { id: 'pos', t: 'check', l: o('ຕຳແໜ່ງ', 'Position'), req: true, o: [o('ໜ້າ', 'Front'), o('ຫຼັງ', 'Back'), o('ແຂນ', 'Sleeve')] },
+      { id: 'color', t: 'text', l: o('ສີເສື້ອ', 'Shirt colour'), req: true },
+      { id: 'sizes', t: 'text', l: o('ໄຊສ໌ ແລະ ຈຳນວນ', 'Sizes and quantity'), ph: 'M x 5, L x 3', req: true },
+      { id: 'src', t: 'radio', l: o('ເສື້ອ', 'Shirts'), req: true, o: [o('ມີເສື້ອເອງ', 'I have my own'), o('ໃຫ້ຮ້ານຈັດຫາ', 'Shop supplies them')] } ] }
+  ];
+  const $ = id => document.getElementById(id);
+  const om = $('om'), form = $('of-form'), fields = $('of-fields'), err = $('of-err');
+  const L = x => `<span lang="lo">${x.lo}</span><span lang="en">${x.en}</span>`;
+  const lang = () => document.documentElement.dataset.lang || 'lo';
+  let cur = null, opener = null;
+
+  $('of-prods').innerHTML = P.map(p => `<label><input type="radio" name="prod" id="prod-${p.id}" value="${p.id}">${L(p.n)}</label>`).join('');
+
+  const fieldHtml = (p, f) => {
+    const id = `f-${p.id}-${f.id}`, req = f.req ? ' <span class="req">*</span>' : '';
+    if (f.t === 'radio' || f.t === 'check') {
+      const type = f.t === 'radio' ? 'radio' : 'checkbox';
+      return `<div class="fld" role="group" aria-labelledby="${id}-l"><span class="lbl" id="${id}-l">${L(f.l)}${req}</span><div class="chips">${
+        f.o.map((x, i) => `<label><input type="${type}" name="${id}" id="${id}-${i}" value="${i}">${L(x)}</label>`).join('')}</div></div>`;
+    }
+    if (f.t === 'select') {
+      return `<div class="fld"><label for="${id}">${L(f.l)}${req}</label><select id="${id}"><option value="">—</option>${
+        f.o.map((x, i) => `<option value="${i}" data-lo="${x.lo}" data-en="${x.en}">${x[lang()]}</option>`).join('')}</select></div>`;
+    }
+    if (f.t === 'dims') {
+      const d = [o('ກວ້າງ', 'Width'), o('ຍາວ', 'Length'), o('ສູງ', 'Height')];
+      return `<div class="fld"><span class="lbl">${L(f.l)}${req}</span><div class="grid3">${
+        d.map((x, i) => `<label class="fld" style="margin:0"><span class="hint">${L(x)}</span><input type="number" min="0" step="0.1" inputmode="decimal" id="${id}-${i}"></label>`).join('')}</div></div>`;
+    }
+    const type = f.t === 'number' ? 'number' : 'text';
+    const extra = f.t === 'number' ? ' min="1" step="1" inputmode="numeric"' : '';
+    return `<div class="fld"><label for="${id}">${L(f.l)}${req}</label><input type="${type}" id="${id}"${extra}${f.ph ? ` placeholder="${f.ph}"` : ''}></div>`;
+  };
+
+  const per = [117, 70, 45, 28, 21];
+  const showTotal = () => {
+    const t = $('of-total'); if (!t) return;
+    const s = $('f-label-lsize').value, q = parseInt($('f-label-qty').value, 10);
+    if (s !== '' && +s < 5 && q > 0) {
+      const n = per[+s] * q;
+      t.hidden = false;
+      t.innerHTML = L(o(`ລວມ ${n.toLocaleString()} ດວງ (${q} ແຜ່ນ × ${per[+s]} ດວງ)`, `Total ${n.toLocaleString()} labels (${q} sheets × ${per[+s]})`));
+    } else t.hidden = true;
+  };
+
+  const pick = id => {
+    cur = P.find(p => p.id === id);
+    fields.innerHTML = cur.f.map(f => fieldHtml(cur, f)).join('') + (id === 'label' ? '<p class="total" id="of-total" hidden></p>' : '');
+    $('of-spec').hidden = false;
+    if (id === 'label') { $('f-label-lsize').addEventListener('change', showTotal); $('f-label-qty').addEventListener('input', showTotal); }
+    err.textContent = '';
+  };
+  $('of-prods').addEventListener('change', e => pick(e.target.value));
+
+  const val = f => {
+    const id = `f-${cur.id}-${f.id}`, lg = 'lo';
+    if (f.t === 'radio') { const c = form.querySelector(`input[name="${id}"]:checked`); return c ? f.o[+c.value][lg] : ''; }
+    if (f.t === 'check') return [...form.querySelectorAll(`input[name="${id}"]:checked`)].map(c => f.o[+c.value][lg]).join(', ');
+    if (f.t === 'select') { const v = $(id).value; return v === '' ? '' : f.o[+v][lg]; }
+    if (f.t === 'dims') { const v = [0, 1, 2].map(i => $(`${id}-${i}`).value.trim()); return v.every(Boolean) ? `${v[0]} x ${v[1]} x ${v[2]} ຊມ` : ''; }
+    return $(id).value.trim();
+  };
+
+  const msgErr = o('ກະລຸນາກອກຊ່ອງທີ່ມີ * ໃຫ້ຄົບ', 'Please fill in every field marked *');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('of-name').value.trim(), phone = $('of-phone').value.trim();
+    const vals = cur ? cur.f.map(f => [f, val(f)]) : [];
+    if (!cur || !name || !phone || vals.some(([f, v]) => f.req && !v)) { err.innerHTML = L(msgErr); return; }
+    err.textContent = '';
+    const lines = ['ສະບາຍດີ iProduce Sticker, ຂໍສັ່ງຜະລິດ', '', `ສິນຄ້າ: ${cur.n.lo}`];
+    for (const [f, v] of vals) if (v) lines.push(`- ${f.l.lo}: ${v}`);
+    if (cur.id === 'label') { const t = $('of-total'); if (t && !t.hidden) lines.push(`- ${t.querySelector('[lang=lo]').textContent}`); }
+    lines.push('', `ຊື່: ${name}`, `ເບີໂທ: ${phone}`);
+    const d = $('of-date').value; if (d) lines.push(`ຕ້ອງການວັນທີ: ${d.split('-').reverse().join('/')}`);
+    const n = $('of-notes').value.trim(); if (n) lines.push(`ໝາຍເຫດ: ${n}`);
+    lines.push('', '(ຈະສົ່ງໄຟລ໌ງານໃນແຊັດນີ້)');
+    const text = lines.join('\n');
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+    $('of-preview').textContent = text;
+    $('of-wa').href = url;
+    form.hidden = true; $('of-done').hidden = false;
+    try { window.open(url, '_blank', 'noopener'); } catch (x) {}
+  });
+
+  const openForm = () => {
+    opener = document.activeElement;
+    om.classList.add('open'); document.body.style.overflow = 'hidden';
+    form.hidden = false; $('of-done').hidden = true;
+    $('of-close').focus();
+  };
+  const closeForm = () => { om.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); };
+  $('order-fab').addEventListener('click', openForm);
+  $('of-close').addEventListener('click', closeForm);
+  $('of-back').addEventListener('click', () => { form.hidden = false; $('of-done').hidden = true; });
+  om.addEventListener('click', e => { if (e.target === om) closeForm(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && om.classList.contains('open')) closeForm(); });
+  for (const b of ['btn-lo', 'btn-en']) $(b).addEventListener('click', () => {
+    for (const op of form.querySelectorAll('option[data-lo]')) op.textContent = op.dataset[lang()];
+  });
 }
 </script>
 </body>
