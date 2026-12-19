@@ -119,8 +119,8 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 @media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
 
 /* Lightbox */
-.gallery figure{cursor:zoom-in}
-.gallery figure:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.gallery figure,img[data-full]{cursor:zoom-in}
+.gallery figure:focus-visible,img[data-full]:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:none;place-items:center;padding:24px;cursor:zoom-out}
 #lb.open{display:grid}
 #lb img{max-width:min(100%,1400px);max-height:84vh;width:auto;height:auto;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -214,7 +214,7 @@ footer p{color:#bdbdbd}
     </div>
     <div class="heroimg">
       <!-- 🖼 ຮູບໃຫຍ່ໜ້າທຳອິດ / HERO IMAGE: images/hero.jpg (4:3, e.g. 1600x1200) -->
-      <img src="images/hero.jpg" alt="Red Negroni Week gift boxes printed by iProduce" width="1600" height="1200">
+      <img data-full="images/hero-large.jpg" tabindex="0" role="button" src="images/hero.jpg" alt="Red Negroni Week gift boxes printed by iProduce" width="1600" height="1200">
       <div class="badge"><b>100%</b><span lang="lo">ເຮັດຕາມສັ່ງ</span><span lang="en">custom made</span></div>
     </div>
   </div>
@@ -240,7 +240,7 @@ footer p{color:#bdbdbd}
     <div class="cards">
       <article class="card">
         <!-- 🖼 ສະຕິກເກີຕັດຕາມຮູບຊົງ / DIE-CUT: images/product-diecut.jpg (9:7) -->
-        <img src="images/product-diecut.jpg" alt="Die-cut stickers" width="900" height="700" loading="lazy">
+        <img data-full="images/product-diecut-large.jpg" tabindex="0" role="button" src="images/product-diecut.jpg" alt="Die-cut stickers" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ສະຕິກເກີຕັດຕາມຮູບຊົງ</span><span lang="en">Die-cut stickers</span></h3>
           <p><span lang="lo">ສະຕິກເກີ້ Sheet, ສະຕິກເກີ້ Diecut 100%</span><span lang="en">Sticker sheets and 100% die-cut stickers.</span></p>
@@ -248,7 +248,7 @@ footer p{color:#bdbdbd}
       </article>
       <article class="card">
         <!-- 🖼 ສະຫຼາກສິນຄ້າ / LABELS: images/product-labels.jpg (9:7) -->
-        <img src="images/product-labels.jpg" alt="Product labels" width="900" height="700" loading="lazy">
+        <img data-full="images/product-labels-large.jpg" tabindex="0" role="button" src="images/product-labels.jpg" alt="Product labels" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ສະຫຼາກສິນຄ້າ</span><span lang="en">Product labels</span></h3>
           <p><span lang="lo">ສະຫຼາກຄົມຊັດ ໃຊ້ໄດ້ກັບກະປຸກ, ຈອກ, ຂວດ ແລະ ກ່ອງ.</span><span lang="en">Sharp, durable labels for jars, cups, bottles and boxes.</span></p>
@@ -256,7 +256,7 @@ footer p{color:#bdbdbd}
       </article>
       <article class="card">
         <!-- 🖼 ບັນຈຸພັນ / PACKAGING: images/product-packaging.jpg (9:7) -->
-        <img src="images/product-packaging.jpg" alt="Custom packaging and boxes" width="900" height="700" loading="lazy">
+        <img data-full="images/product-packaging-large.jpg" tabindex="0" role="button" src="images/product-packaging.jpg" alt="Custom packaging and boxes" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ບັນຈຸພັນ / ກ່ອງແພັກເກັດຈິ່ງ ຕາມສັ່ງ</span><span lang="en">Custom packaging &amp; boxes</span></h3>
           <p><span lang="lo">ກ່ອງ ແລະ ບັນຈຸພັນພິມຕາມແບບຂອງເຈົ້າ. ບໍ່ມີຂັ້ນຕ່ຳ.</span><span lang="en">Boxes and packaging printed to your design. No minimum order.</span></p>
@@ -264,7 +264,7 @@ footer p{color:#bdbdbd}
       </article>
       <article class="card">
         <!-- 🖼 ສະຕິກເກີ້ອິງເຈັດ / PRODUCT 4: images/product-4.jpg (9:7) -->
-        <img src="images/product-4.jpg" alt="Inkjet stickers" width="900" height="700" loading="lazy">
+        <img data-full="images/product-4-large.jpg" tabindex="0" role="button" src="images/product-4.jpg" alt="Inkjet stickers" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ສະຕິກເກີ້ອິງເຈັດ</span><span lang="en">Inkjet stickers</span></h3>
           <p><span lang="lo">ພິມອິງເຈັດສີສົດ ລາຍລະອຽດຄົມຊັດ ເໝາະກັບງານພາຍນອກ, ທົນທານ.</span><span lang="en">Vivid inkjet printing with sharp detail. Durable and made for outdoor use.</span></p>
@@ -272,7 +272,7 @@ footer p{color:#bdbdbd}
       </article>
       <article class="card">
         <!-- 🖼 ສະຕິກເກີ້ UV DTF / PRODUCT 5: images/product-5.jpg (9:7) -->
-        <img src="images/product-5.jpg" alt="UV DTF stickers" width="900" height="700" loading="lazy">
+        <img data-full="images/product-5-large.jpg" tabindex="0" role="button" src="images/product-5.jpg" alt="UV DTF stickers" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ສະຕິກເກີ້ UV DTF</span><span lang="en">UV DTF stickers</span></h3>
           <p><span lang="lo">ລອກແລ້ວຕິດໄດ້ເລີຍ ບໍ່ມີພື້ນຫຼັງ, ກັນນ້ຳ, ຕິດໄດ້ເທິງແກ້ວ, ໂລຫະ ແລະ ພາດສະຕິກ.</span><span lang="en">Transfer-style stickers with no background. Waterproof and great on glass, metal and plastic.</span></p>
@@ -280,7 +280,7 @@ footer p{color:#bdbdbd}
       </article>
       <article class="card">
         <!-- 🖼 ພິມເສື້ອ DTF / PRODUCT 6: images/product-6.jpg (9:7) -->
-        <img src="images/product-6.jpg" alt="DTF shirt printing" width="900" height="700" loading="lazy">
+        <img data-full="images/product-6-large.jpg" tabindex="0" role="button" src="images/product-6.jpg" alt="DTF shirt printing" width="900" height="700" loading="lazy">
         <div>
           <h3><span lang="lo">ພິມເສື້ອ ລະບົບ DTF</span><span lang="en">DTF shirt printing</span></h3>
           <p><span lang="lo">ພິມລາຍເທິງເສື້ອ ສີສົດ ຊັດເຈນ, ຊັກໄດ້ ບໍ່ລອກງ່າຍ.</span><span lang="en">Bright, detailed prints on shirts that hold up in the wash.</span></p>
@@ -290,7 +290,7 @@ footer p{color:#bdbdbd}
 
     <div class="sheet">
       <!-- 🖼 ແຜ່ນສະຕິກເກີ / STICKER SHEETS: images/sticker-sheets.jpg (7:5) -->
-      <img src="images/sticker-sheets.jpg" alt="Ratio Coffee sticker sheet" width="1400" height="1000" loading="lazy">
+      <img data-full="images/sticker-sheets-large.jpg" tabindex="0" role="button" src="images/sticker-sheets.jpg" alt="Ratio Coffee sticker sheet" width="1400" height="1000" loading="lazy">
       <div>
         <h3><span lang="lo">ພິມ, ລອກ, ຕິດ, ຮັກເລີຍ.</span><span lang="en">Print, peel, stick, love it.</span></h3>
         <p><span lang="lo">ທຸກແຜ່ນພິມ ແລະ ຕັດດ້ວຍຄວາມໃສ່ໃຈ ທີ່ສະຕູດິໂອຂອງເຮົາໃນວຽງຈັນ.</span><span lang="en">Every sheet is printed and cut with care in our studio in Vientiane.</span></p>
@@ -410,12 +410,13 @@ footer p{color:#bdbdbd}
 {
   const lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
   let last = null;
-  const open = f => {
-    last = f;
-    const t = f.querySelector('img');
-    img.src = f.dataset.full || t.src; img.alt = t.alt;
+  const open = el => {
+    last = el;
+    const t = el.tagName === 'IMG' ? el : el.querySelector('img');
+    img.src = el.dataset.full || t.src; img.alt = t.alt;
     const lang = document.documentElement.dataset.lang;
-    const c = f.querySelector('figcaption [lang="' + lang + '"]');
+    const box = el.closest('figure, .card, .sheet');
+    const c = box && box.querySelector('figcaption [lang="' + lang + '"], h3 [lang="' + lang + '"]');
     cap.textContent = c ? c.textContent : '';
     lb.classList.add('open'); document.body.style.overflow = 'hidden';
     lb.querySelector('.x').focus();
@@ -424,7 +425,7 @@ footer p{color:#bdbdbd}
     lb.classList.remove('open'); document.body.style.overflow = '';
     if (last) last.focus();
   };
-  for (const f of document.querySelectorAll('.gallery figure')) {
+  for (const f of document.querySelectorAll('.gallery figure, img[data-full]')) {
     f.addEventListener('click', () => open(f));
     f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } });
   }
