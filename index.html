@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="lo" data-lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iProduce Sticker Studio</title>
+<meta name="claude:search" content="A bilingual Lao and English landing page for a custom sticker print studio in Vientiane. Visitors read about die-cut stickers, product labels and custom packaging, browse a gallery of past work, see a three-step ordering process, and contact the studio on WhatsApp. Red, black and white design with swappable placeholder images.">
+<meta name="description" content="iProduce Sticker Studio ຮັບພິມສະຕິກເກີ, ສະຫຼາກ ແລະ ກ່ອງແພັກເກັດຈິ່ງຕາມສັ່ງ ທີ່ວຽງຈັນ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Archivo:wght@500;800;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ====== ສີຫຼັກ / Main colours — ປ່ຽນໄດ້ທີ່ນີ້ ====== */
+:root{
+  --red:#e1251b;
+  --ink:#111111;
+  --paper:#ffffff;
+  --cream:#f3f0ea;
+  --muted:#5b5b5b;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans Lao","Archivo",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo","Noto Sans Lao",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* English typography */
+html[data-lang=en] body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:17px}
+html[data-lang=en] :is(h1,h2,h3,.ticker,.badge b,.steps li){font-family:"Plus Jakarta Sans",sans-serif}
+html[data-lang=en] :is(h1,h2){font-weight:800;letter-spacing:-.025em;line-height:1.05}
+html[data-lang=en] h3{font-weight:700;letter-spacing:-.01em}
+html[data-lang=en] .hero h1{font-size:clamp(40px,6vw,68px)}
+html[data-lang=en] section h2{max-width:16em}
+html[data-lang=en] .kicker{letter-spacing:.01em}
+html[data-lang=en] .lead,html[data-lang=en] .hero p.sub{font-size:18px;line-height:1.6}
+
+/* Language toggle */
+html[data-lang=lo] [lang=en]:not(html){display:none}
+html[data-lang=en] [lang=lo]:not(html){display:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:72px}
+.actions{display:flex;align-items:center;gap:12px;justify-self:end}
+.logo img{height:54px;width:auto}
+nav{display:flex;gap:4px;padding:5px;background:var(--cream);border-radius:999px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;padding:9px 18px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+nav a:hover{background:#fff;color:var(--red)}
+nav a.on{background:var(--ink);color:#fff}
+.langs{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#c41d14}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn:focus-visible,.langs button:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:1020px){.actions .btn{display:none}}
+@media(max-width:760px){.bar{grid-template-columns:auto minmax(0,1fr)}nav{display:none}}
+
+/* Hero */
+.hero{background:var(--paper);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-block:64px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900}
+.hero h1 .r{color:var(--red)}
+.hero p.sub{font-size:18px;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{border-color:var(--ink);color:var(--ink)}
+.hero .btn.ghost:hover{background:var(--ink);color:#fff}
+.feats{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:30px 0 0;font-weight:600}
+.feats li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-inline-end:8px}
+.cap{margin-top:18px;color:var(--muted);font-size:14px}
+.heroimg{position:relative}
+.heroimg img{border-radius:28px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.badge{position:absolute;left:-18px;bottom:-18px;background:var(--red);color:#fff;border-radius:50%;width:120px;height:120px;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.badge b{font:900 34px/1 "Archivo",sans-serif}
+.badge span{font-size:13px;font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:44px}.badge{left:10px;width:96px;height:96px}.badge b{font-size:26px}}
+
+/* Ticker */
+.ticker{background:var(--red);color:#fff;font:800 clamp(20px,3vw,30px)/1 "Archivo","Noto Sans Lao",sans-serif;overflow:hidden;white-space:nowrap;padding:18px 0}
+.ticker div{display:inline-flex;gap:40px;animation:slide 22s linear infinite;padding-inline-start:40px}
+.ticker span::after{content:"✦";margin-inline-start:40px;opacity:.7}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* Sections */
+section{padding-block:80px}
+.kicker{color:var(--red);font-weight:800;margin:0 0 10px}
+section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
+.lead{color:var(--muted);font-size:17px;max-width:40em;margin-top:14px}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.card{background:var(--cream);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:9/7;object-fit:cover;width:100%}
+.card div{padding:22px 24px 26px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+.sheet{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--red);color:#fff;border-radius:28px;overflow:hidden}
+.sheet img{width:100%;height:100%;object-fit:cover;aspect-ratio:7/5}
+.sheet div{padding:32px}
+.sheet h3{font-size:clamp(24px,3vw,34px)}
+.sheet p{color:#ffe3e1}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}}
+
+
+/* Portfolio gallery */
+#portfolio{padding-top:0}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.gallery figure{margin:0;border-radius:18px;overflow:hidden;background:var(--cream);position:relative}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+@media(max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
+
+#process{background:var(--cream)}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{background:#fff;border-radius:24px;padding:28px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-content:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:900 24px "Archivo",sans-serif;margin-bottom:18px}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{margin:0;color:var(--muted)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+#contact{background:var(--red);color:#fff;text-align:center}
+#contact .kicker{color:#fff;opacity:.85}
+#contact h2{margin:0 auto}
+#contact .lead{color:#ffe3e1;margin-inline:auto}
+#contact .cta{justify-content:center;margin-top:30px}
+#contact .btn{background:#fff;color:var(--ink);border-color:#fff}
+#contact .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.phone{margin-top:14px;font-weight:600}
+.addr{margin-top:18px}
+.addr a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border:2px solid #fff;border-radius:999px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.12)}
+.addr a:hover{background:#fff;color:var(--ink)}
+.addr a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.addr svg{flex:none;width:20px;height:20px}
+.addr .go{font-weight:800;white-space:nowrap}
+
+footer{background:var(--ink);color:#fff;padding-block:56px 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:start}
+footer .logo img{height:64px}
+footer p{color:#bdbdbd}
+.social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.social a{display:block;padding:16px 18px;border:1px solid #333;border-radius:16px;text-decoration:none}
+.social a:hover{border-color:var(--red)}
+.social b{display:block}
+.social small{color:#a9a9a9}
+.copy{border-top:1px solid #2a2a2a;margin-top:40px;padding-top:20px;font-size:14px;color:#8d8d8d}
+@media(max-width:700px){.fgrid,.social{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap bar">
+    <!-- 🖼 ໂລໂກ້ / LOGO: images/logo.png -->
+    <a class="logo" href="#top"><img src="images/logo.png" alt="iProduce Sticker Studio" width="1000" height="273"></a>
+    <nav>
+      <a href="#work"><span lang="lo">ສິ່ງທີ່ເຮົາເຮັດ</span><span lang="en">What we make</span></a>
+      <a href="#portfolio"><span lang="lo">ຜົນງານ</span><span lang="en">Our work</span></a>
+      <a href="#process"><span lang="lo">ຂັ້ນຕອນການສັ່ງ</span><span lang="en">How it works</span></a>
+      <a href="#contact"><span lang="lo">ຕິດຕໍ່</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="actions">
+    <div class="langs" role="group" aria-label="Language">
+      <button id="btn-lo" type="button" aria-pressed="true">ລາວ</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn red" href="https://wa.me/8562077502693?text=Hi%20iProduce%20Sticker%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
+      <span lang="lo">ສັ່ງຜ່ານ WhatsApp</span><span lang="en">Order on WhatsApp</span>
+    </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>
+        <span lang="lo">ຈາກໄອເດຍຂອງທ່ານ, <span class="r">ກາຍມາເປັນສະຕິກເກີ້ສຸດຫຼູ.</span></span>
+        <span lang="en">Big ideas, <span class="r">made to stick.</span></span>
+      </h1>
+      <p class="sub">
+        <span lang="lo">ຮັບພິມສະຕິກເກີ, ສະຫຼາກ ແລະ ກ່ອງແພັກເກັດຈິ່ງຕາມສັ່ງ ຕັດຄົມຊັດ, ສີສວຍສົດ ພ້ອມໃຫ້ຄຳແນະນຳຕັ້ງແຕ່ໄອເດຍຈົນຮອດສິນຄ້າສຳເລັດ</span>
+        <span lang="en">Custom stickers, labels and packaging with crisp cuts and vivid color. We help you from the first sketch to the finished product.</span>
+      </p>
+      <div class="cta">
+        <a class="btn red" href="https://wa.me/8562077502693?text=Hi%20iProduce%20Sticker%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
+          <span lang="lo">ເລີ່ມໂປຣເຈັກ</span><span lang="en">Start a project</span>
+        </a>
+        <a class="btn ghost" href="#work"><span lang="lo">ເບິ່ງຜົນງານ</span><span lang="en">See what we make</span></a>
+      </div>
+      <ul class="feats">
+        <li><span lang="lo">ຕັດຕາມຮູບຊົງ</span><span lang="en">Custom cut</span></li>
+        <li><span lang="lo">ສີພິມຄົມຊັດ</span><span lang="en">Vivid print</span></li>
+        <li><span lang="lo">ໃສ່ໃຈທຸກງານ</span><span lang="en">Made with care</span></li>
+      </ul>
+      <p class="cap"><span lang="lo">ພິມ, ຕັດ ແລະ ສຳເລັດງານທີ່ວຽງຈັນ.</span><span lang="en">Printed, cut and finished in Vientiane.</span></p>
+    </div>
+    <div class="heroimg">
+      <!-- 🖼 ຮູບໃຫຍ່ໜ້າທຳອິດ / HERO IMAGE: images/hero.jpg (4:3, e.g. 1600x1200) -->
+      <img src="images/hero.jpg" alt="Red Negroni Week gift boxes printed by iProduce" width="1600" height="1200">
+      <div class="badge"><b>100%</b><span lang="lo">ເຮັດຕາມສັ່ງ</span><span lang="en">custom made</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div>
+    <span lang="lo">ພິມ</span><span lang="lo">ລອກ</span><span lang="lo">ຕິດ</span><span lang="lo">ຮັກເລີຍ</span>
+    <span lang="en">Print</span><span lang="en">Peel</span><span lang="en">Stick</span><span lang="en">Love it</span>
+    <span lang="lo">ພິມ</span><span lang="lo">ລອກ</span><span lang="lo">ຕິດ</span><span lang="lo">ຮັກເລີຍ</span>
+    <span lang="en">Print</span><span lang="en">Peel</span><span lang="en">Stick</span><span lang="en">Love it</span>
+    <span lang="lo">ພິມ</span><span lang="lo">ລອກ</span><span lang="lo">ຕິດ</span><span lang="lo">ຮັກເລີຍ</span>
+    <span lang="en">Print</span><span lang="en">Peel</span><span lang="en">Stick</span><span lang="en">Love it</span>
+    <span lang="lo">ພິມ</span><span lang="lo">ລອກ</span><span lang="lo">ຕິດ</span><span lang="lo">ຮັກເລີຍ</span>
+    <span lang="en">Print</span><span lang="en">Peel</span><span lang="en">Stick</span><span lang="en">Love it</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <p class="kicker"><span lang="lo">ສິ່ງທີ່ເຮົາເຮັດ</span><span lang="en">What we make</span></p>
+    <h2><span lang="lo">ສະຕູດິໂອດຽວ. ຄວາມເປັນໄປໄດ້ຫຼາຍຢ່າງ.</span><span lang="en">One studio. Lots of possibilities.</span></h2>
+    <div class="cards">
+      <article class="card">
+        <!-- 🖼 ສະຕິກເກີຕັດຕາມຮູບຊົງ / DIE-CUT: images/product-diecut.jpg (9:7) -->
+        <img src="images/product-diecut.jpg" alt="Die-cut stickers" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ສະຕິກເກີຕັດຕາມຮູບຊົງ</span><span lang="en">Die-cut stickers</span></h3>
+          <p><span lang="lo">ສະຕິກເກີ້ Sheet, ສະຕິກເກີ້ Diecut 100%</span><span lang="en">Sticker sheets and 100% die-cut stickers.</span></p>
+        </div>
+      </article>
+      <article class="card">
+        <!-- 🖼 ສະຫຼາກສິນຄ້າ / LABELS: images/product-labels.jpg (9:7) -->
+        <img src="images/product-labels.jpg" alt="Product labels" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ສະຫຼາກສິນຄ້າ</span><span lang="en">Product labels</span></h3>
+          <p><span lang="lo">ສະຫຼາກຄົມຊັດ ໃຊ້ໄດ້ກັບກະປຸກ, ຈອກ, ຂວດ ແລະ ກ່ອງ.</span><span lang="en">Sharp, durable labels for jars, cups, bottles and boxes.</span></p>
+        </div>
+      </article>
+      <article class="card">
+        <!-- 🖼 ບັນຈຸພັນ / PACKAGING: images/product-packaging.jpg (9:7) -->
+        <img src="images/product-packaging.jpg" alt="Custom packaging and boxes" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ບັນຈຸພັນ / ກ່ອງແພັກເກັດຈິ່ງ ຕາມສັ່ງ</span><span lang="en">Custom packaging &amp; boxes</span></h3>
+          <p><span lang="lo">ກ່ອງ ແລະ ບັນຈຸພັນພິມຕາມແບບຂອງເຈົ້າ. ບໍ່ມີຂັ້ນຕ່ຳ.</span><span lang="en">Boxes and packaging printed to your design. No minimum order.</span></p>
+        </div>
+      </article>
+      <article class="card">
+        <!-- 🖼 ສະຕິກເກີ້ອິງເຈັດ / PRODUCT 4: images/product-4.jpg (9:7) -->
+        <img src="images/product-4.jpg" alt="Inkjet stickers" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ສະຕິກເກີ້ອິງເຈັດ</span><span lang="en">Inkjet stickers</span></h3>
+          <p><span lang="lo">ພິມອິງເຈັດສີສົດ ລາຍລະອຽດຄົມຊັດ ເໝາະກັບງານພາຍນອກ, ທົນທານ.</span><span lang="en">Vivid inkjet printing with sharp detail. Durable and made for outdoor use.</span></p>
+        </div>
+      </article>
+      <article class="card">
+        <!-- 🖼 ສະຕິກເກີ້ UV DTF / PRODUCT 5: images/product-5.jpg (9:7) -->
+        <img src="images/product-5.jpg" alt="UV DTF stickers" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ສະຕິກເກີ້ UV DTF</span><span lang="en">UV DTF stickers</span></h3>
+          <p><span lang="lo">ລອກແລ້ວຕິດໄດ້ເລີຍ ບໍ່ມີພື້ນຫຼັງ, ກັນນ້ຳ, ຕິດໄດ້ເທິງແກ້ວ, ໂລຫະ ແລະ ພາດສະຕິກ.</span><span lang="en">Transfer-style stickers with no background. Waterproof and great on glass, metal and plastic.</span></p>
+        </div>
+      </article>
+      <article class="card">
+        <!-- 🖼 ພິມເສື້ອ DTF / PRODUCT 6: images/product-6.jpg (9:7) -->
+        <img src="images/product-6.jpg" alt="DTF shirt printing" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ພິມເສື້ອ ລະບົບ DTF</span><span lang="en">DTF shirt printing</span></h3>
+          <p><span lang="lo">ພິມລາຍເທິງເສື້ອ ສີສົດ ຊັດເຈນ, ຊັກໄດ້ ບໍ່ລອກງ່າຍ.</span><span lang="en">Bright, detailed prints on shirts that hold up in the wash.</span></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="sheet">
+      <!-- 🖼 ແຜ່ນສະຕິກເກີ / STICKER SHEETS: images/sticker-sheets.jpg (7:5) -->
+      <img src="images/sticker-sheets.jpg" alt="Ratio Coffee sticker sheet" width="1400" height="1000" loading="lazy">
+      <div>
+        <h3><span lang="lo">ພິມ, ລອກ, ຕິດ, ຮັກເລີຍ.</span><span lang="en">Print, peel, stick, love it.</span></h3>
+        <p><span lang="lo">ທຸກແຜ່ນພິມ ແລະ ຕັດດ້ວຍຄວາມໃສ່ໃຈ ທີ່ສະຕູດິໂອຂອງເຮົາໃນວຽງຈັນ.</span><span lang="en">Every sheet is printed and cut with care in our studio in Vientiane.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <p class="kicker"><span lang="lo">ຜົນງານຂອງເຮົາ</span><span lang="en">Our work</span></p>
+    <h2><span lang="lo">ງານຈິງ ຈາກລູກຄ້າຈິງ</span><span lang="en">Recent work from our studio</span></h2>
+    <div class="gallery">
+      <!-- 🖼 ຜົນງານ 1 / WORK 1: images/work-1.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-1.jpg" alt="Midnight cup sleeves" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ປອກຈອກ Midnight</span><span lang="en">Midnight cup sleeves</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 2 / WORK 2: images/work-2.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-2.jpg" alt="Drink cup wraps" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ສະຕິກເກີຈອກເຄື່ອງດື່ມ</span><span lang="en">Drink cup wraps</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 3 / WORK 3: images/work-3.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-3.jpg" alt="Café menus" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ເມນູຮ້ານກາເຟ</span><span lang="en">Café menus</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 4 / WORK 4: images/work-4.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-4.jpg" alt="Product boxes" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ກ່ອງສິນຄ້າ</span><span lang="en">Product boxes</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 5 / WORK 5: images/work-5.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-5.jpg" alt="Restaurant menus" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ເມນູຮ້ານອາຫານ</span><span lang="en">Restaurant menus</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 6 / WORK 6: images/work-6.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-6.jpg" alt="Shop logo stickers" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ສະຕິກເກີໂລໂກ້ຮ້ານ</span><span lang="en">Shop logo stickers</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 7 / WORK 7: images/work-7.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-7.jpg" alt="Illustrated cup sleeves" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ປອກຈອກລາຍພິເສດ</span><span lang="en">Illustrated cup sleeves</span></figcaption></figure>
+      <!-- 🖼 ຜົນງານ 8 / WORK 8: images/work-8.jpg (1:1, e.g. 1000x1000) -->
+      <figure><img src="images/work-8.jpg" alt="Christmas stickers" width="1000" height="1000" loading="lazy"><figcaption><span lang="lo">ສະຕິກເກີຄຣິສມາສ</span><span lang="en">Christmas stickers</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="kicker"><span lang="lo">ຂັ້ນຕອນການສັ່ງ</span><span lang="en">How it works</span></p>
+    <h2><span lang="lo">ຈາກໄອເດຍສູ່ຜົນງານ ໃນ 3 ຂັ້ນຕອນງ່າຍໆ</span><span lang="en">From idea to finished product in three easy steps</span></h2>
+    <ol class="steps">
+      <li>
+        <h3><span lang="lo">ສົ່ງໄອເດຍຂອງເຈົ້າ</span><span lang="en">Send your idea</span></h3>
+        <p><span lang="lo">ສົ່ງໄຟລ໌ງານ, ຂະໜາດ, ຈຳນວນ ແລະ ບອກວ່າຈະນຳໄປຕິດໃສ.</span><span lang="en">Send us your artwork, size, quantity and where it will be used.</span></p>
+      </li>
+      <li>
+        <h3><span lang="lo">ກວດລາຍລະອຽດ</span><span lang="en">Review the details</span></h3>
+        <p><span lang="lo">ເຮົາຊ່ວຍແນະນຳຮູບຊົງຕັດ, ວັດສະດຸ ແລະ ຜິວງານກ່ອນພິມ.</span><span lang="en">We help you choose the cut, material and finish before printing.</span></p>
+      </li>
+      <li>
+        <h3><span lang="lo">ສັ່ງຜະລິດ</span><span lang="en">Approve and print</span></h3>
+        <p><span lang="lo">ຮັບສິນຄ້າທີ່ສຳເລັດແລ້ວ ແລະ ນຳໄອເດຍຂອງເຈົ້າອອກສູ່ໂລກ.</span><span lang="en">Once you approve, we print your order and get it ready for pickup.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="kicker"><span lang="lo">ຕິດຕໍ່</span><span lang="en">Contact</span></p>
+    <h2><span lang="lo">ມາສ້າງສະຕິກເກີເຈັ໋ງໆນຳກັນ</span><span lang="en">Let's make something that sticks</span></h2>
+    <p class="lead"><span lang="lo">ສົ່ງໄອເດຍ ຫຼື ໄຟລ໌ງານມາທາງ WhatsApp ແລ້ວເຮົາຈະຕອບກັບພ້ອມລາຄາ.</span><span lang="en">Send your idea or artwork on WhatsApp and we'll reply with a quote.</span></p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/8562077502693?text=Hi%20iProduce%20Sticker%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
+        <span lang="lo">ແຊັດທາງ WhatsApp</span><span lang="en">Chat on WhatsApp</span>
+      </a>
+    </div>
+    <p class="phone">WhatsApp: +856 20 7750 2693</p>
+    <p class="addr"><a href="https://maps.app.goo.gl/7CuWpQxyxe8EErtD7" target="_blank" rel="noopener" title="Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span lang="lo">ສະຖານທີ່: ບ້ານໜອງບົວທອງເໜືອ, ເມືອງສີໂຄດຕະບອງ, ນະຄອນຫຼວງວຽງຈັນ</span><span lang="en">Nong Bua Thong Nuea, Sikhottabong, Vientiane</span></span><span class="go"><span lang="lo">ເບິ່ງແຜນທີ່ →</span><span lang="en">Open map →</span></span></a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <!-- 🖼 ໂລໂກ້ສີຂາວ / WHITE LOGO: images/logo-white.png -->
+        <a class="logo" href="#top"><img src="images/logo-white.png" alt="iProduce Sticker Studio" width="1000" height="273"></a>
+        <p><span lang="lo">ຮັບເຮັດສະຕິກເກີ, ສະຫຼາກ, ກ່ອງແພັກເກັດຈິ່ງ ແລະ ໄອເດຍດີໆ.</span><span lang="en">Custom stickers, labels, packaging and good ideas.</span></p>
+      </div>
+      <div class="social">
+        <a href="https://www.facebook.com/iproducesticker/" target="_blank" rel="noopener"><b>Facebook</b><small>iProduce Sticker</small></a>
+        <a href="https://www.tiktok.com/@iproduce.sticker" target="_blank" rel="noopener"><b>TikTok</b><small>@iproduce.sticker</small></a>
+        <a href="mailto:iproduce.sticker@gmail.com?subject=Sticker%20quote%20request"><b><span lang="lo">ອີເມວ</span><span lang="en">Email</span></b><small>iproduce.sticker@gmail.com</small></a>
+        <a href="https://maps.app.goo.gl/7CuWpQxyxe8EErtD7" target="_blank" rel="noopener"><b><span lang="lo">ແຜນທີ່</span><span lang="en">Map</span></b><small><span lang="lo">ຊອກຫາສະຕູດິໂອຂອງເຮົາ</span><span lang="en">Find our studio</span></small></a>
+      </div>
+    </div>
+    <p class="copy">© 2026 iProduce Sticker Studio</p>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const set = l => {
+    root.dataset.lang = l; root.lang = l;
+    document.getElementById('btn-lo').setAttribute('aria-pressed', l === 'lo');
+    document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('lang', l) } catch (e) {}
+  };
+  let saved = 'lo';
+  try { saved = localStorage.getItem('lang') || 'lo' } catch (e) {}
+  set(saved);
+  document.getElementById('btn-lo').addEventListener('click', () => set('lo'));
+  document.getElementById('btn-en').addEventListener('click', () => set('en'));
+}
+{
+  const links = [...document.querySelectorAll('nav a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      for (const l of links) l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id);
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const l of links) { const t = document.querySelector(l.getAttribute('href')); if (t) io.observe(t); }
+}
+</script>
+</body>
+</html>
