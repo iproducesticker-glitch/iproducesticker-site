@@ -410,10 +410,10 @@ footer p{color:#bdbdbd}
     <button class="x" type="button" id="of-close" aria-label="Close">×</button>
     <form id="of-form" novalidate>
       <h2 id="of-title"><span lang="lo">ສັ່ງຜະລິດ</span><span lang="en">Place an order</span></h2>
-      <p class="sub"><span lang="lo">ກອກລາຍລະອຽດ ແລ້ວກົດສົ່ງ. ຂໍ້ມູນຈະຖືກສົ່ງໄປ WhatsApp ຂອງຮ້ານ.</span><span lang="en">Fill in the details and press send. Your order goes to our WhatsApp.</span></p>
+      <p class="sub"><span lang="lo">ກອກເທົ່າທີ່ຮູ້ ແລ້ວກົດສົ່ງ. ຂໍ້ມູນຈະຖືກສົ່ງໄປ WhatsApp ຂອງຮ້ານ.</span><span lang="en">Fill in what you know and press send. Your order goes to our WhatsApp.</span></p>
 
       <fieldset>
-        <legend><span lang="lo">1. ເລືອກສິນຄ້າ</span><span lang="en">1. Choose a product</span> <span class="req">*</span></legend>
+        <legend><span lang="lo">1. ເລືອກສິນຄ້າ</span><span lang="en">1. Choose a product</span></legend>
         <div class="prods" id="of-prods"></div>
       </fieldset>
 
@@ -425,8 +425,8 @@ footer p{color:#bdbdbd}
       <fieldset>
         <legend><span lang="lo">3. ຂໍ້ມູນຕິດຕໍ່</span><span lang="en">3. Your details</span></legend>
         <div class="grid2">
-          <div class="fld"><label for="of-name"><span lang="lo">ຊື່</span><span lang="en">Name</span> <span class="req">*</span></label><input id="of-name" name="name" type="text" autocomplete="name"></div>
-          <div class="fld"><label for="of-phone"><span lang="lo">ເບີໂທ</span><span lang="en">Phone</span> <span class="req">*</span></label><input id="of-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="020 xxxx xxxx"></div>
+          <div class="fld"><label for="of-name"><span lang="lo">ຊື່</span><span lang="en">Name</span></label><input id="of-name" name="name" type="text" autocomplete="name"></div>
+          <div class="fld"><label for="of-phone"><span lang="lo">ເບີໂທ</span><span lang="en">Phone</span></label><input id="of-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="020 xxxx xxxx"></div>
         </div>
         <div class="fld"><label for="of-date"><span lang="lo">ຕ້ອງການວັນທີ</span><span lang="en">Date needed</span></label><input id="of-date" name="date" type="date"></div>
         <div class="fld"><label for="of-notes"><span lang="lo">ໝາຍເຫດ</span><span lang="en">Notes</span></label><textarea id="of-notes" name="notes"></textarea></div>
@@ -563,7 +563,7 @@ footer p{color:#bdbdbd}
   $('of-prods').innerHTML = P.map(p => `<label><input type="radio" name="prod" id="prod-${p.id}" value="${p.id}">${L(p.n)}</label>`).join('');
 
   const fieldHtml = (p, f) => {
-    const id = `f-${p.id}-${f.id}`, req = f.req ? ' <span class="req">*</span>' : '';
+    const id = `f-${p.id}-${f.id}`, req = '';
     if (f.t === 'radio' || f.t === 'check') {
       const type = f.t === 'radio' ? 'radio' : 'checkbox';
       return `<div class="fld" role="group" aria-labelledby="${id}-l"><span class="lbl" id="${id}-l">${L(f.l)}${req}</span><div class="chips">${
@@ -612,21 +612,22 @@ footer p{color:#bdbdbd}
     return $(id).value.trim();
   };
 
-  const msgErr = o('ກະລຸນາກອກຊ່ອງທີ່ມີ * ໃຫ້ຄົບ', 'Please fill in every field marked *');
   form.addEventListener('submit', e => {
     e.preventDefault();
     const name = $('of-name').value.trim(), phone = $('of-phone').value.trim();
     const vals = cur ? cur.f.map(f => [f, val(f)]) : [];
-    if (!cur || !name || !phone || vals.some(([f, v]) => f.req && !v)) { err.innerHTML = L(msgErr); return; }
     err.textContent = '';
-    const lines = ['ສະບາຍດີ iProduce Sticker, ຂໍສັ່ງຜະລິດ', '', `ສິນຄ້າ: ${cur.n.lo}`];
+    const lines = ['ສະບາຍດີ iProduce Sticker, ຂໍສັ່ງຜະລິດ', ''];
+    if (cur) lines.push(`ສິນຄ້າ: ${cur.n.lo}`);
     for (const [f, v] of vals) if (v) lines.push(`- ${f.l.lo}: ${v}`);
-    if (cur.id === 'label') { const t = $('of-total'); if (t && !t.hidden) lines.push(`- ${t.querySelector('[lang=lo]').textContent}`); }
-    lines.push('', `ຊື່: ${name}`, `ເບີໂທ: ${phone}`);
+    if (cur && cur.id === 'label') { const t = $('of-total'); if (t && !t.hidden) lines.push(`- ${t.querySelector('[lang=lo]').textContent}`); }
+    lines.push('');
+    if (name) lines.push(`ຊື່: ${name}`);
+    if (phone) lines.push(`ເບີໂທ: ${phone}`);
     const d = $('of-date').value; if (d) lines.push(`ຕ້ອງການວັນທີ: ${d.split('-').reverse().join('/')}`);
     const n = $('of-notes').value.trim(); if (n) lines.push(`ໝາຍເຫດ: ${n}`);
     lines.push('', '(ຈະສົ່ງໄຟລ໌ງານໃນແຊັດນີ້)');
-    const text = lines.join('\n');
+    const text = lines.join('\n').replace(/\n{3,}/g, '\n\n');
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
     $('of-preview').textContent = text;
     $('of-wa').href = url;
