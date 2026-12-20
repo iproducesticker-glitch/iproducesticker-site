@@ -4,6 +4,7 @@
 
 | ເວີຊັນ | ວັນທີ | Commit | ລາຍລະອຽດ |
 |---|---|---|---|
+| v18 | 2026-12-20 | fa10ada | ເອົາ CNAME ອອກ: domain ຍ້າຍໄປໃຊ້ Vercel ແທນ GitHub Pages (ເນື້ອຫາເວັບຄືເກົ່າ v16) |
 | v17 | 2026-12-20 | a8827a6 | ເຊື່ອມ domain iproducesticker.com ເຂົ້າ GitHub Pages (ໄຟລ໌ CNAME) |
 | v16 | 2026-12-20 | 3c014c5 | ໄອຄອນໜ້າຈໍ Home: ໂລໂກ້ໃຫຍ່ຂຶ້ນ ຈັດລຽງເປັນແນວຕັ້ງ (ເຄື່ອງພິມຢູ່ເທິງ, Iproduce Sticker Studio ຢູ່ລຸ່ມ) |
 | v15 | 2026-12-20 | 699f9f1 | ໄອຄອນໜ້າຈໍ Home ປ່ຽນເປັນໂລໂກ້ເຕັມ (ເຄື່ອງພິມ + Iproduce Sticker Studio) ຕາມຮູບທີ່ສົ່ງມາ |
