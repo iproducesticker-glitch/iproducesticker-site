@@ -4,6 +4,7 @@
 
 | ເວີຊັນ | ວັນທີ | Commit | ລາຍລະອຽດ |
 |---|---|---|---|
+| v20 | 2026-12-23 | b6ea301 | ເພີ່ມຕົວນັບຄົນເຂົ້າເວັບ Vercel Web Analytics |
 | v19 | 2026-12-20 | 4bc6fc0 | SEO: ຫົວຂໍ້ ແລະ ຄຳອະທິບາຍໃໝ່, ຮູບຕົວຢ່າງເວລາແຊຣ໌ລິ້ງ (og.jpg), ຂໍ້ມູນຮ້ານໃຫ້ Google, robots.txt, sitemap.xml |
 | v18 | 2026-12-20 | fa10ada | ເອົາ CNAME ອອກ: domain ຍ້າຍໄປໃຊ້ Vercel ແທນ GitHub Pages (ເນື້ອຫາເວັບຄືເກົ່າ v16) |
 | v17 | 2026-12-20 | a8827a6 | ເຊື່ອມ domain iproducesticker.com ເຂົ້າ GitHub Pages (ໄຟລ໌ CNAME) |
