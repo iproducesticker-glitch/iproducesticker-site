@@ -92,8 +92,6 @@ nav .ns{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.red:hover{background:#c41d14}
-.btn.ink{background:var(--ink);color:#fff}
-.btn.ink:hover{background:var(--red);border-color:var(--red)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 .btn:focus-visible,.langs button:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:1020px){.actions .btn{display:none}}
@@ -171,6 +169,10 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 #order-fab:hover{background:#c41d14}
 #order-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #order-fab svg{width:22px;height:22px;flex:none}
+#card-fab{position:fixed;right:20px;bottom:88px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 20px 10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#card-fab:hover{background:#333}
+#card-fab:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#card-fab svg{width:24px;height:24px;flex:none;fill:#ffd400}
 #om{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
 #om.open{display:flex}
 .of{background:#fff;color:var(--ink);border-radius:24px;width:min(100%,640px);padding:28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -283,7 +285,6 @@ footer p{color:#bdbdbd}
         <span lang="en">Custom stickers, labels and packaging with crisp cuts and vivid color. We help you from the first sketch to the finished product.</span>
       </p>
       <div class="cta">
-        <a class="btn ink" href="https://namecard.iproducesticker.com"><span lang="lo">ສັ່ງຜະລິດນາມບັດດ່ວນ</span><span lang="en">Order name cards</span></a>
         <a class="btn red" href="https://wa.me/8562077502693?text=Hi%20iProduce%20Sticker%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
           <span lang="lo">ເລີ່ມໂປຣເຈັກ</span><span lang="en">Start a project</span>
         </a>
@@ -447,6 +448,7 @@ footer p{color:#bdbdbd}
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" type="button" aria-label="Close">×</button><div><img id="lb-img" alt=""><p id="lb-cap"></p></div></div>
 
+<a id="card-fab" href="https://namecard.iproducesticker.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5 4 13.6h6.3L8.6 22.5 20 9.4h-7.2z"/></svg><span lang="lo">ສັ່ງຜະລິດນາມບັດດ່ວນ</span><span lang="en">Express name cards</span></a>
 <button id="order-fab" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span lang="lo">ສັ່ງຜະລິດ</span><span lang="en">Order now</span></button>
 
 <div id="om" role="dialog" aria-modal="true" aria-labelledby="of-title">
