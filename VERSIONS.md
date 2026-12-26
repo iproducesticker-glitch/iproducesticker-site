@@ -4,7 +4,7 @@
 
 | ເວີຊັນ | ວັນທີ | Commit | ລາຍລະອຽດ |
 |---|---|---|---|
-| v22 | 2026-12-26 | 92eda95 | ປຸ່ມ "ສັ່ງນາມບັດດ່ວນ" ໃນໜ້າທຳອິດ, ໄປ namecard.iproducesticker.com |
+| v22 | 2026-12-26 | 92eda95 | ປຸ່ມ "ສັ່ງຜະລິດນາມບັດດ່ວນ" ໃນໜ້າທຳອິດ, ໄປ namecard.iproducesticker.com |
 | v21 | 2026-12-23 | 2cab384 | SEO: ປ່ຽນລິ້ງຫຼັກເປັນ iproducesticker.com (ບໍ່ມີ www) ຕາມທີ່ຕັ້ງໃນ Vercel |
 | v20 | 2026-12-23 | b6ea301 | ເພີ່ມຕົວນັບຄົນເຂົ້າເວັບ Vercel Web Analytics |
 | v19 | 2026-12-20 | 4bc6fc0 | SEO: ຫົວຂໍ້ ແລະ ຄຳອະທິບາຍໃໝ່, ຮູບຕົວຢ່າງເວລາແຊຣ໌ລິ້ງ (og.jpg), ຂໍ້ມູນຮ້ານໃຫ້ Google, robots.txt, sitemap.xml |
