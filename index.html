@@ -147,7 +147,7 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 
 /* Portfolio gallery */
 #portfolio{padding-top:0}
-#menus{padding-top:0}#menus figure:first-child{grid-column:span 2;grid-row:span 2}#menus .gallery{margin-bottom:80px}
+#menus{padding-top:0}.menu-cta{margin:22px 0 0}.card .menu-cta{margin-top:18px}#menus figure:first-child{grid-column:span 2;grid-row:span 2}#menus .gallery{margin-bottom:80px}
 .card p a{color:var(--red);font-weight:700;white-space:nowrap}
 @media(min-width:861px){.cards .card:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.cards .card:last-child:nth-child(3n+1) img{width:50%;aspect-ratio:9/7;flex:none}.cards .card:last-child:nth-child(3n+1)>div{align-self:center}}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
@@ -380,6 +380,7 @@ footer p{color:#bdbdbd}
         <div>
           <h3><span lang="lo">ພິມປື້ມເມນູ</span><span lang="en">Menu book printing</span></h3>
           <p><span lang="lo">ປື້ມເມນູຮ້ານອາຫານ ແລະ ຄາເຟ່ ສີສົດ ທົນທານ, ເຂົ້າເຫຼັກ ຫຼື ສັນຫ່ວງ. <a href="#menus">ເບິ່ງຜົນງານ →</a></span><span lang="en">Vivid, durable menu books for restaurants and cafés, screw-post or ring bound. <a href="#menus">See our menus →</a></span></p>
+          <p class="menu-cta"><a class="btn red menu-order" href="https://wa.me/8562077502693?text=%E0%BA%AA%E0%BA%B0%E0%BA%9A%E0%BA%B2%E0%BA%8D%E0%BA%94%E0%BA%B5%20iProduce%20Sticker%2C%20%E0%BA%82%E0%BB%8D%E0%BA%AA%E0%BA%B1%E0%BB%88%E0%BA%87%E0%BA%9E%E0%BA%B4%E0%BA%A1%E0%BA%9B%E0%BA%B7%E0%BB%89%E0%BA%A1%E0%BB%80%E0%BA%A1%E0%BA%99%E0%BA%B9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1zm2 3h6v2H8zm0 4h6v2H8z"/></svg><span lang="lo">ສັ່ງພິມປື້ມເມນູ</span><span lang="en">Order menu books</span></a></p>
         </div>
       </article>
     </div>
@@ -399,6 +400,8 @@ footer p{color:#bdbdbd}
   <div class="wrap">
     <p class="kicker"><span lang="lo">ພິມປື້ມເມນູ</span><span lang="en">Menu books</span></p>
     <h2><span lang="lo">ປື້ມເມນູທີ່ເຮົາພິມໃຫ້ລູກຄ້າ</span><span lang="en">Menu books we have printed</span></h2>
+    <!-- 🔗 ລິ້ງປຸ່ມສັ່ງພິມປື້ມເມນູ (MENU ORDER LINK): ປ່ຽນ href ຂອງທຸກ .menu-order -->
+    <p class="menu-cta"><a class="btn red menu-order" href="https://wa.me/8562077502693?text=%E0%BA%AA%E0%BA%B0%E0%BA%9A%E0%BA%B2%E0%BA%8D%E0%BA%94%E0%BA%B5%20iProduce%20Sticker%2C%20%E0%BA%82%E0%BB%8D%E0%BA%AA%E0%BA%B1%E0%BB%88%E0%BA%87%E0%BA%9E%E0%BA%B4%E0%BA%A1%E0%BA%9B%E0%BA%B7%E0%BB%89%E0%BA%A1%E0%BB%80%E0%BA%A1%E0%BA%99%E0%BA%B9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1zm2 3h6v2H8zm0 4h6v2H8z"/></svg><span lang="lo">ສັ່ງພິມປື້ມເມນູ</span><span lang="en">Order menu books</span></a></p>
     <div class="gallery">
 <!-- 🖼 ຮູບປື້ມເມນູ / MENU PHOTOS: images/menu-1.jpg … menu-13.jpg (1:1) + menu-N-large.jpg -->
       <figure tabindex="0" role="button" data-full="images/menu-1-large.jpg"><img src="images/menu-1.jpg" alt="Menu book 1" width="1000" height="1000" loading="lazy"></figure>
