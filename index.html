@@ -147,6 +147,9 @@ section h2{font-size:clamp(30px,4vw,46px);font-weight:900;max-width:18em}
 
 /* Portfolio gallery */
 #portfolio{padding-top:0}
+#menus{padding-top:0}#menus figure:first-child{grid-column:span 2;grid-row:span 2}#menus .gallery{margin-bottom:80px}
+.card p a{color:var(--red);font-weight:700;white-space:nowrap}
+@media(min-width:861px){.cards .card:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.cards .card:last-child:nth-child(3n+1) img{width:50%;aspect-ratio:9/7;flex:none}.cards .card:last-child:nth-child(3n+1)>div{align-self:center}}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
 .gallery figure{margin:0;border-radius:18px;overflow:hidden;background:var(--cream);position:relative}
 .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .4s}
@@ -371,6 +374,14 @@ footer p{color:#bdbdbd}
           <p><span lang="lo">ພິມລາຍເທິງເສື້ອ ສີສົດ ຊັດເຈນ, ຊັກໄດ້ ບໍ່ລອກງ່າຍ.</span><span lang="en">Bright, detailed prints on shirts that hold up in the wash.</span></p>
         </div>
       </article>
+      <article class="card">
+        <!-- 🖼 ພິມປື້ມເມນູ / MENU BOOKS: images/product-menu.jpg (9:7) -->
+        <img data-full="images/product-menu-large.jpg" tabindex="0" role="button" src="images/product-menu.jpg" alt="Menu book printing" width="900" height="700" loading="lazy">
+        <div>
+          <h3><span lang="lo">ພິມປື້ມເມນູ</span><span lang="en">Menu book printing</span></h3>
+          <p><span lang="lo">ປື້ມເມນູຮ້ານອາຫານ ແລະ ຄາເຟ່ ສີສົດ ທົນທານ, ເຂົ້າເຫຼັກ ຫຼື ສັນຫ່ວງ. <a href="#menus">ເບິ່ງຜົນງານ →</a></span><span lang="en">Vivid, durable menu books for restaurants and cafés, screw-post or ring bound. <a href="#menus">See our menus →</a></span></p>
+        </div>
+      </article>
     </div>
 
     <div class="sheet">
@@ -380,6 +391,29 @@ footer p{color:#bdbdbd}
         <h3><span lang="lo">ພິມ, ລອກ, ຕິດ, ຮັກເລີຍ.</span><span lang="en">Print, peel, stick, love it.</span></h3>
         <p><span lang="lo">ທຸກແຜ່ນພິມ ແລະ ຕັດດ້ວຍຄວາມໃສ່ໃຈ ທີ່ສະຕູດິໂອຂອງເຮົາໃນວຽງຈັນ.</span><span lang="en">Every sheet is printed and cut with care in our studio in Vientiane.</span></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="menus">
+  <div class="wrap">
+    <p class="kicker"><span lang="lo">ພິມປື້ມເມນູ</span><span lang="en">Menu books</span></p>
+    <h2><span lang="lo">ປື້ມເມນູທີ່ເຮົາພິມໃຫ້ລູກຄ້າ</span><span lang="en">Menu books we have printed</span></h2>
+    <div class="gallery">
+<!-- 🖼 ຮູບປື້ມເມນູ / MENU PHOTOS: images/menu-1.jpg … menu-13.jpg (1:1) + menu-N-large.jpg -->
+      <figure tabindex="0" role="button" data-full="images/menu-1-large.jpg"><img src="images/menu-1.jpg" alt="Menu book 1" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-2-large.jpg"><img src="images/menu-2.jpg" alt="Menu book 2" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-3-large.jpg"><img src="images/menu-3.jpg" alt="Menu book 3" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-4-large.jpg"><img src="images/menu-4.jpg" alt="Menu book 4" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-5-large.jpg"><img src="images/menu-5.jpg" alt="Menu book 5" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-6-large.jpg"><img src="images/menu-6.jpg" alt="Menu book 6" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-7-large.jpg"><img src="images/menu-7.jpg" alt="Menu book 7" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-8-large.jpg"><img src="images/menu-8.jpg" alt="Menu book 8" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-9-large.jpg"><img src="images/menu-9.jpg" alt="Menu book 9" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-10-large.jpg"><img src="images/menu-10.jpg" alt="Menu book 10" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-11-large.jpg"><img src="images/menu-11.jpg" alt="Menu book 11" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-12-large.jpg"><img src="images/menu-12.jpg" alt="Menu book 12" width="1000" height="1000" loading="lazy"></figure>
+      <figure tabindex="0" role="button" data-full="images/menu-13-large.jpg"><img src="images/menu-13.jpg" alt="Menu book 13" width="1000" height="1000" loading="lazy"></figure>
     </div>
   </div>
 </section>
